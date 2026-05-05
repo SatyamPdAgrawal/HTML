@@ -1,0 +1,77 @@
+<style>
+  body {
+    <h1 style="position:absolute; top:30px; color:white;">
+  AI Learning Assistant
+  </h1>
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* Gradient Background */
+    background: linear-gradient(135deg, #667eea, #764ba2);
+  }
+
+  .container {
+    width: 400px;
+    padding: 25px;
+    border-radius: 20px;
+
+    /* Glass Effect */
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    color: white;
+
+    text-align: center;
+    animation: fadeIn 0.8s ease;
+  }
+
+  h2 {
+    margin-bottom: 15px;
+  }
+
+  input {
+    width: 90%;
+    padding: 10px;
+    margin: 8px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+  }
+
+  button {
+    padding: 10px 20px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 10px;
+    background: #ff7eb3;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background: #ff4d94;
+    transform: scale(1.05);
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>

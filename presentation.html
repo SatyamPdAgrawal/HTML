@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Computer Networking PPT</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #1e7245, #b027c2);
+    color: rgb(187, 176, 176);
+    overflow: hidden;
+}
+
+.slide {
+    display: none;
+    height: 100vh;
+    padding: 60px;
+    box-sizing: border-box;
+}
+
+.active {
+    display: block;
+}
+
+h1 {
+    font-size: 50px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 40px;
+}
+
+p, li {
+    font-size: 24px;
+    line-height: 1.6;
+}
+
+ul {
+    margin-top: 20px;
+}
+
+.buttons {
+    position: fixed;
+    bottom: 20px;
+    width: 100%;
+    text-align: center;
+}
+
+button {
+    padding: 10px 25px;
+    margin: 5px;
+    font-size: 18px;
+    border: none;
+    border-radius: 8px;
+    background: #0813d4;
+    color: #2a5298;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ddd;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- Slide 1 -->
+<div class="slide active">
+    <h1>Computer Networking</h1>
+    <p>Name: Your Name</p>
+    <p>Class: Your Class</p>
+    <p>Subject: Computer Science</p>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide">
+    <h2>Introduction</h2>
+    <ul>
+        <li>Computer Network connects multiple devices</li>
+        <li>Helps in communication</li>
+        <li>Enables data sharing</li>
+    </ul>
+</div>
+
+<!-- Slide 3 -->
+<div class="slide">
+    <h2>Network Devices</h2>
+    <ul>
+        <li>Hardware used for communication</li>
+        <li>Helps in data transmission</li>
+        <li>Provides connectivity</li>
+    </ul>
+</div>
+
+<!-- Slide 4 -->
+<div class="slide">
+    <h2>Types of Network</h2>
+    <ul>
+        <li>LAN (Local Area Network)</li>
+        <li>MAN (Metropolitan Area Network)</li>
+        <li>WAN (Wide Area Network)</li>
+    </ul>
+</div>
+
+<!-- Slide 5 -->
+<div class="slide">
+    <h2>Network Topologies</h2>
+    <ul>
+        <li>Star Topology</li>
+        <li>Bus Topology</li>
+        <li>Ring Topology</li>
+        <li>Mesh Topology</li>
+    </ul>
+</div>
+
+<!-- Slide 6 -->
+<div class="slide">
+    <h2>Applications</h2>
+    <ul>
+        <li>Internet browsing</li>
+        <li>Online gaming</li>
+        <li>Video conferencing</li>
+        <li>Cloud computing</li>
+    </ul>
+</div>
+
+<!-- Slide 7 -->
+<div class="slide">
+    <h2>Conclusion</h2>
+    <ul>
+        <li>Networking is essential in modern world</li>
+        <li>Connects people globally</li>
+        <li>Improves communication and efficiency</li>
+    </ul>
+</div>
+
+<!-- Buttons -->
+<div class="buttons">
+    <button onclick="prevSlide()">Previous</button>
+    <button onclick="nextSlide()">Next</button>
+</div>
+
+<script>
+let currentSlide = 0;
+const slides = document.querySelectorAll('.slide');
+
+function showSlide(index) {
+    slides.forEach(slide => slide.classList.remove('active'));
+    slides[index].classList.add('active');
+}
+
+function nextSlide() {
+    currentSlide = (currentSlide + 1) % slides.length;
+    showSlide(currentSlide);
+}
+
+function prevSlide() {
+    currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+    showSlide(currentSlide);
+}
+</script>
+
+</body>
+</html>

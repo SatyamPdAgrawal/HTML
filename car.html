@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Car Racing Game</title>
+
+<style>
+body {
+    margin: 0;
+    background: #111;
+    overflow: hidden;
+    font-family: Arial;
+}
+
+.gameArea {
+    width: 400px;
+    height: 100vh;
+    margin: auto;
+    background: #444;
+    position: relative;
+    overflow: hidden;
+    border-left: 5px solid white;
+    border-right: 5px solid white;
+}
+
+.car {
+    width: 50px;
+    height: 100px;
+    background: red;
+    position: absolute;
+    bottom: 20px;
+    left: 175px;
+    border-radius: 10px;
+}
+
+.enemy {
+    width: 50px;
+    height: 100px;
+    background: yellow;
+    position: absolute;
+    border-radius: 10px;
+}
+
+.line {
+    width: 10px;
+    height: 100px;
+    background: white;
+    position: absolute;
+    left: 195px;
+}
+
+.score {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    color: white;
+    font-size: 20px;
+}
+
+.startScreen {
+    position: absolute;
+    background: black;
+    color: white;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="gameArea">
+    <div class="startScreen">
+        <h1>🚗 Car Racing Game</h1>
+        <p>Click to Start</p>
+        <p>Use ⬅️ ➡️ Keys to Move</p>
+    </div>
+    <div class="score">Score: 0</div>
+</div>
+
+<script>
+const gameArea = document.querySelector('.gameArea');
+const scoreDisplay = document.querySelector('.score');
+const startScreen = document.querySelector('.startScreen');
+
+let player = { speed: 5, score: 0 };
+let keys = {};
+let car;
+
+document.addEventListener('keydown', (e) => keys[e.key] = true);
+document.addEventListener('keyup', (e) => keys[e.key] = false);
+
+startScreen.addEventListener('click', startGame);
+
+function startGame() {
+    startScreen.style.display = "none";
+    gameArea.innerHTML += '<div class="car"></div>';
+    car = document.querySelector('.car');
+
+    player.score = 0;
+
+    for (let i = 0; i < 5; i++) {
+        let line = document.createElement('div');
+        line.classList.add('line');
+        line.y = i * 150;
+        line.style.top = line.y + "px";
+        gameArea.appendChild(line);
+    }
+
+    for (let i = 0; i < 3; i++) {
+        let enemy = document.createElement('div');
+        enemy.classList.add('enemy');
+        enemy.y = (i + 1) * -300;
+        enemy.style.left = Math.floor(Math.random() * 350) + "px";
+        gameArea.appendChild(enemy);
+    }
+
+    window.requestAnimationFrame(gamePlay);
+}
+
+function moveLines() {
+    document.querySelectorAll('.line').forEach(line => {
+        line.y += player.speed;
+        if (line.y > 600) line.y = -100;
+        line.style.top = line.y + "px";
+    });
+}
+
+function moveEnemy() {
+    document.querySelectorAll('.enemy').forEach(enemy => {
+        enemy.y += player.speed;
+        if (enemy.y > 600) {
+            enemy.y = -300;
+            enemy.style.left = Math.floor(Math.random() * 350) + "px";
+        }
+        enemy.style.top = enemy.y + "px";
+
+        if (isCollide(car, enemy)) {
+            alert("Game Over 😢 Score: " + player.score);
+            location.reload();
+        }
+    });
+}
+
+function isCollide(a, b) {
+    let aRect = a.getBoundingClientRect();
+    let bRect = b.getBoundingClientRect();
+
+    return !(
+        aRect.bottom < bRect.top ||
+        aRect.top > bRect.bottom ||
+        aRect.right < bRect.left ||
+        aRect.left > bRect.right
+    );
+}
+
+function gamePlay() {
+    moveLines();
+    moveEnemy();
+
+    if (keys["ArrowLeft"] && car.offsetLeft > 0) {
+        car.style.left = car.offsetLeft - player.speed + "px";
+    }
+    if (keys["ArrowRight"] && car.offsetLeft < 350) {
+        car.style.left = car.offsetLeft + player.speed + "px";
+    }
+
+    player.score++;
+    scoreDisplay.innerText = "Score: " + player.score;
+
+    window.requestAnimationFrame(gamePlay);
+}
+</script>
+
+</body>
+</html>

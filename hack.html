@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EduVed OTP Login</title>
+</head>
+<body style="font-family: Arial; padding: 30px;">
+
+  <h2>EduVed OTP Login 🔐</h2>
+
+  <!-- PHONE INPUT -->
+  <input type="text" id="phone" placeholder="+91XXXXXXXXXX"><br><br>
+
+  <!-- SEND OTP -->
+  <button onclick="sendOTP()">OTP Bhejo</button><br><br>
+
+  <!-- RECAPTCHA -->
+  <div id="recaptcha-container"></div><br>
+
+  <!-- OTP INPUT -->
+  <input type="text" id="otp" placeholder="Enter OTP"><br><br>
+
+  <!-- VERIFY OTP -->
+  <button onclick="verifyOTP()">Verify OTP</button>
+
+  <!-- FIREBASE SCRIPT -->
+  <script type="module">
+
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getAuth, RecaptchaVerifier, signInWithPhoneNumber } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+    // 🔥 TERA FIREBASE CONFIG (already set)
+    const firebaseConfig = {
+      apiKey: "AIzaSyC6ywj_0UCsp38yHS-VshRhAbTCM2ZkshU",
+      authDomain: "eduved-a2e1c.firebaseapp.com",
+      projectId: "eduved-a2e1c",
+      storageBucket: "eduved-a2e1c.appspot.com",
+      messagingSenderId: "982437078132",
+      appId: "1:982437078132:web:a79025f81efcd58a8edd21"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    // Recaptcha setup
+    window.recaptchaVerifier = new RecaptchaVerifier('recaptcha-container', {
+      size: 'normal'
+    }, auth);
+
+    // SEND OTP FUNCTION
+    window.sendOTP = function () {
+      const phoneNumber = document.getElementById("phone").value;
+
+      signInWithPhoneNumber(auth, phoneNumber, window.recaptchaVerifier)
+        .then((confirmationResult) => {
+          window.confirmationResult = confirmationResult;
+          alert("OTP bhej diya gaya ✅");
+        })
+        .catch((error) => {
+          alert("Error: " + error.message);
+        });
+    };
+
+    // VERIFY OTP FUNCTION
+    window.verifyOTP = function () {
+      const code = document.getElementById("otp").value;
+
+      confirmationResult.confirm(code)
+        .then(() => {
+          alert("Login Success 🎉");
+        })
+        .catch(() => {
+          alert("Wrong OTP ❌");
+        });
+    };
+
+  </script>
+
+</body>
+</html>
